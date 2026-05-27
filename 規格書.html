@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遊戲規格書 - Real Drive: Highway Dash</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #16a085;
+        }
+        ul {
+            list-style-type: square;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>遊戲軟體規格書 (Game Specification)</h1>
+        
+        <h2>1. 遊戲概述</h2>
+        <p><strong>遊戲名稱：</strong> Real Drive: Highway Dash (寫實公路賽車)</p>
+        <p><strong>遊戲類型：</strong> 網頁版 2D 俯視閃避與收集小遊戲</p>
+        <p><strong>開發技術：</strong> HTML5 Canvas, Vanilla JavaScript, CSS3</p>
+        <p><strong>核心目標：</strong> 在 2 分鐘的時間限制內，操控賽車閃避道路上的障礙物，並盡可能收集硬幣以獲取高分。</p>
+
+        <h2>2. 遊戲機制與規則</h2>
+        <ul>
+            <li><strong>時間限制：</strong> 遊戲單局總時長固定為 <strong>120秒 (2分鐘)</strong>。時間歸零時遊戲自動結束並結算分數。</li>
+            <li><strong>難度遞增：</strong> 隨著遊戲時間的倒數，畫面的捲動速度、障礙物與獎勵物件的生成頻率及下落速度將會逐漸增加，最高達到初始速度的 2 倍。</li>
+            <li><strong>分數計算：</strong> 初始分數為 0 分。收集物件可增加分數，撞擊障礙物會扣除分數（最低扣至 0 分）。</li>
+        </ul>
+
+        <h2>3. 玩家操作與控制</h2>
+        <p>本遊戲採用<strong>滑鼠控制</strong>：</p>
+        <ul>
+            <li>玩家的賽車會平滑地跟隨滑鼠游標的位置進行移動 (具備物理阻尼/平滑跟隨效果)。</li>
+            <li>活動範圍限制在畫布 (800x600) 的邊界內，車體不會超出畫面。</li>
+        </ul>
+
+        <h2>4. 遊戲物件 (Entities)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>物件類型</th>
+                    <th>視覺呈現</th>
+                    <th>互動效果與規則</th>
+                    <th>音效</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>玩家賽車</strong></td>
+                    <td>寫實風格的 2D 俯視汽車 (具備金屬漸層、車燈光暈與陰影)。</td>
+                    <td>玩家本體，可與其他物件發生碰撞判定。</td>
+                    <td>無</td>
+                </tr>
+                <tr>
+                    <td><strong>障礙物</strong></td>
+                    <td>橘白相間的交通錐 (Traffic Cone)。</td>
+                    <td>玩家撞擊後，賽車會閃爍紅光 0.5 秒，並立即<strong>扣除 50 分</strong>。障礙物在撞擊後會消失。</td>
+                    <td>播放碰撞音效 <code>撞到音效.mp3</code></td>
+                </tr>
+                <tr>
+                    <td><strong>獎勵食物</strong></td>
+                    <td>發光的金色硬幣 (Coin)。</td>
+                    <td>玩家觸碰後，立即<strong>增加 100 分</strong>。硬幣在收集後會消失。</td>
+                    <td>播放獎勵音效 <code>獎勵音效.mp3</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>5. 遊戲介面 (UI / HUD)</h2>
+        <ul>
+            <li><strong>開始畫面 (Start Screen)：</strong> 顯示遊戲標題、操作說明，以及「START ENGINE」開始按鈕。</li>
+            <li><strong>遊戲中抬頭顯示器 (HUD)：</strong> 
+                <ul>
+                    <li>顯示目前累積的<strong>分數 (SCORE)</strong>。</li>
+                    <li>顯示<strong>剩餘時間 (TIME)</strong>，格式為 MM:SS。</li>
+                    <li>提供一顆<strong>離開按鈕 (LEAVE)</strong>，點擊可隨時中斷遊戲並返回開始畫面。</li>
+                </ul>
+            </li>
+            <li><strong>結束畫面 (Game Over Screen)：</strong> 時間結束時彈出，顯示「RACE OVER」以及玩家獲得的最終分數 (FINAL SCORE)，並提供「PLAY AGAIN」重新開始按鈕。</li>
+        </ul>
+
+        <h2>6. 美術與音效風格</h2>
+        <ul>
+            <li><strong>視覺風格：</strong> 寫實公路風格 (Realistic Dashboard Style)。背景為深灰色柏油路面，伴隨不斷向下滾動的車道分隔線與黃色路肩，營造出高速行駛的視覺錯覺。介面採用半透明的深色儀表板設計。</li>
+            <li><strong>音效資源：</strong> 
+                <ul>
+                    <li><code>./撞到音效.mp3</code> - 障礙物碰撞音效。</li>
+                    <li><code>./獎勵音效.mp3</code> - 金幣收集音效。</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

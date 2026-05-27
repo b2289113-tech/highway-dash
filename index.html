@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Drive: Highway Dash</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <!-- HUD -->
+            <div id="hud" class="hidden">
+                <div class="hud-box">
+                    <span class="label">SCORE</span>
+                    <span id="score-display">0</span>
+                </div>
+                <div class="hud-box">
+                    <span class="label">TIME</span>
+                    <span id="time-display">2:00</span>
+                </div>
+                <button id="quit-btn" class="btn btn-small">LEAVE</button>
+            </div>
+
+            <!-- Start Screen -->
+            <div id="start-screen" class="panel active">
+                <h1>HIGHWAY DASH</h1>
+                <p>閃避交通錐，收集金幣</p>
+                <div class="controls-info">
+                    <p>🖱️ 滑鼠移動：控制賽車方向</p>
+                    <p>⏳ 規則：限時 2 分鐘，撞到障礙物扣 50 分</p>
+                </div>
+                <button id="start-btn" class="btn">START ENGINE</button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="panel hidden">
+                <h1>RACE OVER</h1>
+                <div class="stats">
+                    <p>FINAL SCORE</p>
+                    <span id="final-score" class="highlight">0</span>
+                </div>
+                <button id="restart-btn" class="btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
